@@ -1,46 +1,59 @@
 class Sneakers:
     def __init__(self, brand="Невідомий", size=0, color="Невідомий",
-                 price=0, quantity=0, material="Невідомий", numberOfSales=0):
+                 price=0, quantity=0, material="Невідомий", number_of_sales=0):
         self.__brand = brand
         self.__size = size
         self.__color = color
-        self.__price = price
-        self.__quantity = quantity
         self.__material = material
-        self.__numberOfSales = numberOfSales
+        self.price = price
+        self.quantity = quantity
+        self.__number_of_sales = number_of_sales
 
-    def get_brand(self):
+    @property
+    def brand(self):
         return self.__brand
 
-    def get_size(self):
+    @property
+    def size(self):
         return self.__size
 
-    def get_color(self):
+    @property
+    def color(self):
         return self.__color
 
-    def get_price(self):
-        return self.__price
-
-    def get_quantity(self):
-        return self.__quantity
-
-    def get_material(self):
+    @property
+    def material(self):
         return self.__material
 
-    def get_numberOfSales(self):
-        return self.__numberOfSales
+    @property
+    def number_of_sales(self):
+        return self.__number_of_sales
 
-    def set_price(self, price):
-        self.__price = price
+    @property
+    def price(self):
+        return self.__price
 
-    def set_quantity(self, quantity):
-        self.__quantity = quantity
+    @price.setter
+    def price(self, value):
+        if value < 0:
+            raise ValueError("Ціна не може бути від'ємною")
+        self.__price = value
+
+    @property
+    def quantity(self):
+        return self.__quantity
+
+    @quantity.setter
+    def quantity(self, value):
+        if value < 0:
+            raise ValueError("Кількість не може бути від'ємною")
+        self.__quantity = value
 
     def __str__(self):
         return (f"Бренд: {self.__brand}, розмір: {self.__size}, "
                 f"колір: {self.__color}, ціна: {self.__price} грн, "
                 f"кількість: {self.__quantity}, матеріал: {self.__material}, "
-                f"продажі: {self.__numberOfSales}")
+                f"продажі: {self.__number_of_sales}")
 
     def __del__(self):
         print("Об'єкт кросівок видаляється")
@@ -58,14 +71,14 @@ class SportShoeStore:
             print(shoe)
 
     def sort_by_price(self):
-        self.sneakers.sort(key=lambda shoe: shoe.get_price())
+        self.sneakers.sort(key=lambda shoe: shoe.price)
 
     def sort_by_quantity(self):
-        self.sneakers.sort(key=lambda shoe: shoe.get_quantity())
+        self.sneakers.sort(key=lambda shoe: shoe.quantity)
 
     def top_popular(self):
         popular = sorted(self.sneakers,
-                         key=lambda shoe: shoe.get_numberOfSales(),
+                         key=lambda shoe: shoe.number_of_sales,
                          reverse=True)
 
         print("\nТоп-3 найпопулярніших кросівок:")
@@ -100,8 +113,9 @@ def main():
     store.top_popular()
 
     print("\nЗміна ціни перших кросівок:")
-    shoe1.set_price(3000)
+    shoe1.price = 3000
     print(shoe1)
+
 
 if __name__ == "__main__":
     main()
